@@ -1,0 +1,11 @@
+const check=require('node:test');
+const assert=require('node:assert/strict');
+const eq=assert.deepEqual;
+const {run}=require('./core');
+check('scope',()=>assert.match(run('fix(ui): align').output,/ui: align/));
+check('breaking',()=>eq(run('chore!: remove','v1',true).stats[1][1],1));
+check('filter',()=>eq(run('ci: test','v2',true).stats[2][1],1));
+check('unknown',()=>assert.match(run('misc').output,/Other/));
+check('hash',()=>eq(run('1234567 feat: hi').output,run('feat: hi').output));
+check('version',()=>assert.throws(()=>run('a','bad version')));
+check('blank',()=>assert.throws(()=>run('  ')));
